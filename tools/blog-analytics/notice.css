@@ -1,0 +1,26 @@
+.analytics-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 0 0 240px;
+}
+.technical-notice .analytics-actions .button {
+  flex-basis: auto;
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+}
+.technical-notice .analytics-decline {
+  background: #ededed;
+  color: #141414;
+  box-shadow: none;
+}
+.technical-notice .analytics-decline:hover {
+  background: #e0e0e0;
+}
+@media (max-width: 600px) {
+  .analytics-actions {
+    flex-basis: auto;
+    width: 100%;
+  }
+}
