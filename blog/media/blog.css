@@ -1,0 +1,219 @@
+/* Layout adapters only: shared tokens, resets, type, logo/navigation, fields,
+   buttons and cards are from the current public styles.css, unchanged. */
+[hidden]{display:none!important}
+.skip{position:absolute;left:-10000px;top:0}
+.skip:focus{left:12px;background:var(--light-surface);color:var(--text);padding:12px;z-index:1010}
+.catalog-intro{margin:0 0 42px}
+.catalog-heading-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px 26px;margin:0 0 22px}
+.catalog-status{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.catalog-status:empty{display:none}
+#blog-search{margin-inline:0;width:100%;max-width:none;min-width:0}
+#blog-search:focus-within::after{opacity:1}
+.search-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-width:0}
+.search-controls input{flex:1 1 0%;width:auto;min-width:0;max-width:100%}
+.search-controls .button{flex:0 0 auto;width:auto;min-width:96px;max-width:100%}
+.search-reset,.secondary{padding:10px 0;border:none;color:inherit;background:transparent;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.search-reset:hover,.secondary:hover{color:var(--red)}
+.search-reset:focus-visible{outline:2px solid var(--red);outline-offset:5px;border-radius:4px}
+.contents .projects-grid{max-width:none;margin-top:0}
+.contents .project-card{grid-template-rows:auto auto 1fr 56px}
+.contents .project-card h3{margin:0}
+.contents .project-card h3 a{text-decoration:none}
+.contents .project-card h3 a:hover{color:var(--red)}
+.pagination-box{margin:0 auto}
+.pagination{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:38px}
+.pagination .page-number,.pagination .ellipsis{min-width:48px;min-height:48px;padding:0 12px}
+.pagination .page-number:not(.active){border:1px solid rgba(20,20,20,.11);color:var(--text);background:var(--light-surface)}
+.pagination .page-number:not(.active):hover{border-color:var(--red);color:var(--red)}
+.pagination .ellipsis{display:grid;place-items:center;color:var(--muted)}
+.pagination .active{cursor:default}
+.empty{grid-column:1/-1;margin:0;padding:24px;border:1px solid rgba(20,20,20,.11);border-radius:var(--radius-md);background:var(--light-surface);color:var(--muted);font-size:17px;line-height:1.55}
+.story-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(248px,28vw,302px);gap:clamp(28px,5.2vw,84px);align-items:start;max-width:1500px;margin:0 auto;padding:68px var(--page-pad) 74px}
+.story-layout .article>.service-summary{margin:0 0 26px}
+.story-meta{padding-bottom:24px;border-bottom:1px solid rgba(20,20,20,.11)}
+.article-section{padding:36px 0;border-bottom:1px solid rgba(20,20,20,.1)}
+.article-section h2{margin:0 0 22px}
+.article-section :is(p,li){color:var(--muted);font-size:clamp(17px,1.42vw,21px);line-height:1.55}
+.article-section p{margin:0 0 18px}
+.article-section p:last-child{margin-bottom:0}
+.article-section li+li{margin-top:10px}
+.article-section a{color:var(--text);text-underline-offset:4px}
+.article-section a:hover{color:var(--red)}
+.article-cta.service-cta-panel{display:block;margin:38px 0 0;padding:28px;border-radius:var(--radius-md)}
+.article-cta .cta-links{display:flex;align-items:center;flex-wrap:wrap;gap:14px 26px;margin:20px 0 0}
+.article-cta a:not(.button){color:var(--on-dark);text-underline-offset:4px}
+.article-cta a:not(.button):hover{color:var(--red)}
+.geo-promo.service-cta-panel{display:block;position:sticky;top:104px;align-self:start;padding:24px;min-width:0;margin:0;border-radius:var(--radius-md)}
+.promo-mark{position:absolute;top:18px;right:24px}
+.geo-promo h2{font-size:clamp(23px,2.1vw,30px);line-height:1.14;margin:26px 0 16px}
+.example{padding:12px;margin:16px 0;border:1px solid rgba(20,20,20,.11);border-radius:var(--radius-md);background:var(--light-surface);color:var(--text)}
+.chat-bar{display:flex;align-items:center;gap:8px;padding:0 0 8px;border-bottom:1px solid rgba(20,20,20,.11);font-size:12px}
+.chat-mark{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--dark-surface);color:var(--on-dark)}
+.bubble{margin:8px 0;padding:9px 10px;border-radius:13px;font-size:13px;line-height:1.35}
+.ask{background:var(--light);margin-left:12px}
+.answer{border-left:3px solid var(--red);margin-right:8px}
+.answer span{font-size:12px;color:var(--muted)}
+.geo-promo p.price:not(.section-label){margin:14px 0;color:var(--on-dark);font-size:clamp(23px,2vw,30px);font-weight:800;line-height:1.15}
+.geo-promo .promo-btn{width:100%;min-height:var(--cta-height);padding:0 10px;border-radius:12px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;text-align:center}
+@media (max-width:860px){.catalog-intro{margin-bottom:28px}.catalog-heading-row{margin-bottom:18px}.story-layout{grid-template-columns:1fr;padding-block:36px 40px}.geo-promo.service-cta-panel{display:none}.article-section{padding:28px 0}}
+@media (max-width:460px){.article-cta.service-cta-panel{padding:24px 18px}.search-controls{gap:8px}.search-controls .button{min-width:74px}.search-controls .search-reset{flex-basis:100%;text-align:left}}
+@media (max-height:650px){.geo-promo.service-cta-panel{position:static}}
+
+.pagination{justify-content:center}
+/* Article reading layout. Body follows damvi's regular face; headings use Inter. */
+.story-layout{
+  grid-template-columns:minmax(0,70ch) clamp(248px,26vw,302px);
+  gap:clamp(34px,6.2vw,104px);
+  padding-block:clamp(32px,5.2vw,72px) 74px;
+  font-family:var(--body);
+  font-size:clamp(17px,1.35vw,18px);
+}
+.story-layout .article{min-width:0;max-width:70ch}
+.story-meta{padding:0;border:0;margin:0 0 23px}
+.article-lead{
+  margin:0 0 30px;
+  color:var(--text);
+  font-size:clamp(19px,1.53vw,22px);
+  line-height:1.55;
+}
+.article-opening + .article-opening{margin-top:20px}
+.article-opening, .article-section{
+  color:var(--text);
+  font:inherit;
+  line-height:1.68;
+}
+.article-section{
+  padding:0;
+  margin:clamp(32px,4.2vw,56px) 0 0;
+  border:0;
+}
+.article-section h2{margin:0 0 18px;font-size:clamp(26px,3vw,42px);line-height:1.15}
+.article-section h3{margin:28px 0 12px;font:800 clamp(20px,2.1vw,25px)/1.22 var(--display)}
+.article-opening p,.article-section :is(p,li){color:inherit;font:inherit}
+.article-opening p,.article-section p{margin:0 0 16px}
+.article-opening p:last-child,.article-section p:last-child{margin-bottom:0}
+.article-opening p + p,.article-section p + p{margin-top:16px}
+.article-section :is(ul,ol){padding-inline-start:1.35em;margin:14px 0 18px}
+.article-section li{padding-inline-start:.18em}
+.article-section li + li{margin-top:8px}
+.article-opening a,.article-section a{color:inherit;text-underline-offset:.2em;text-decoration-color:var(--red)}
+.article-opening a:hover,.article-section a:hover{color:var(--red)}
+.article-example{
+  margin:20px 0 22px;
+  padding:clamp(16px,2.4vw,25px);
+  border-inline-start:3px solid var(--red);
+  border-radius:0 var(--radius-md) var(--radius-md) 0;
+  background:var(--light-surface);
+}
+.article-example figcaption{
+  margin:0 0 10px;
+  color:var(--muted);
+  font-family:var(--display);
+  font-size:12px;
+  font-weight:800;
+  line-height:1.25;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.article-example p:last-child{margin-bottom:0}
+@media (max-width:860px){.story-layout{grid-template-columns:minmax(0,1fr);padding-block:30px 42px}}
+
+/* Article masthead uses the public service-page layout. The chapter label
+   looks like the live inner title without adding a second level-one heading. */
+.story > .inner-header > .hero-category {
+  position:relative;
+  z-index:1;
+  max-width:min(100%,1180px);
+  margin:0;
+  color:inherit;
+  font:800 var(--direction-heading-size)/1.03 var(--display);
+  font-synthesis:none;
+  letter-spacing:-.025em;
+  text-transform:none;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  overflow-wrap:anywhere;
+  hyphens:auto;
+}
+.article-masthead{padding-bottom:0}
+.article-masthead .article-title{max-width:1260px}
+.article-masthead + .story-layout{padding-block-start:34px}
+@media (max-width:860px){.article-masthead + .story-layout{padding-block-start:27px}}
+
+/* Air between ideas, while preserving the damvi hero and typography. */
+.story .service-detail {
+  --article-gutter: var(--page-pad);
+  --paragraph-gap: clamp(21px,1.9vw,28px);
+  --section-gap: clamp(42px,5vw,76px);
+  --group-gap: clamp(21px,2.4vw,34px);
+}
+.story .article-masthead{
+  padding-inline:var(--article-gutter);
+  padding-block-start:clamp(72px,7.45vw,110px);
+}
+.story .article-masthead .section-label{
+  margin-block-end:clamp(26px,2.25vw,32px);
+}
+.story .article-masthead .service-summary{
+  margin-block-start:clamp(34px,3.2vw,46px);
+  line-height:1.52;
+}
+.story .article-masthead + .story-layout{
+  padding:clamp(36px,4vw,58px) var(--article-gutter) clamp(54px,6.7vw,104px);
+  column-gap:clamp(54px,7vw,108px);
+}
+.article-opening,.article-section{line-height:1.72}
+.article-opening + .article-opening{margin-block-start:var(--paragraph-gap)}
+.article-section{margin-block-start:var(--section-gap)}
+.article-section h2{margin-block-end:clamp(20px,2.1vw,30px)}
+.article-section h3{margin-block-start:clamp(30px,3.6vw,48px);margin-block-end:clamp(14px,1.6vw,22px)}
+.article-opening p,.article-section p{margin-block:0}
+.article-opening p + p,.article-section p + p{margin-block-start:var(--paragraph-gap)}
+.article-section :is(ul,ol){margin-block:var(--group-gap);padding-inline-start:1.45em}
+.article-section li + li{margin-block-start:clamp(11px,1.15vw,16px)}
+.article-opening .article-example,.article-section .article-example{
+  margin-block:var(--group-gap);
+  padding:clamp(20px,2.8vw,33px);
+}
+.article-example figcaption{margin-block-end:clamp(12px,1.3vw,18px)}
+.article-cta.service-cta-panel{
+  margin-block-start:clamp(45px,5.3vw,76px);
+  padding:clamp(24px,3.15vw,42px);
+}
+.article-cta .cta-links{margin-block:clamp(20px,2vw,29px) 0}
+.catalog-intro{margin-block-end:clamp(34px,4.1vw,60px)}
+.catalog-heading-row{margin-block-end:clamp(23px,2.3vw,33px)}
+@media (max-width:1120px){
+  .story .story-layout{grid-template-columns:minmax(0,1fr)}
+  .story .geo-promo.service-cta-panel{display:none}
+}
+@media (min-width:701px) and (max-width:1120px){
+  .story .service-detail{--article-gutter:max(36px,calc((100% - 720px) / 2))}
+}
+@media (max-width:860px){
+  .story .article-masthead{padding-block-start:clamp(42px,7vw,59px)}
+  .story .article-masthead + .story-layout{padding-block-start:clamp(30px,4.5vw,40px)}
+}
+@media (max-width:520px){
+  .story .service-detail{--article-gutter:22px}
+  .story .article-masthead .service-summary{margin-block-start:34px}
+  .article-cta.service-cta-panel{padding-inline:19px}
+}
+@media (max-width:360px){.story .service-detail{--article-gutter:16px}}
+
+/* Center GEO inside the complete space from the copy column to the site gutter.
+   Reserve balanced breathing room when the desktop viewport is just wide enough. */
+@media (min-width:1121px){
+  .story .article-masthead + .story-layout{
+    --geo-card-width:clamp(248px,26vw,302px);
+    --geo-min-inset:clamp(36px,4vw,70px);
+    grid-template-columns:
+      minmax(0,min(70ch,calc(100% - var(--geo-card-width) - 2 * var(--geo-min-inset))))
+      minmax(0,1fr);
+    column-gap:0;
+  }
+  .story .geo-promo.service-cta-panel{
+    justify-self:center;
+    width:min(100%,var(--geo-card-width));
+  }
+}

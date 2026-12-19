@@ -74,11 +74,14 @@ export async function buildStaticSite({output, base = '', preview = false, layou
     await mkdir(join(output, 'api'), {recursive:true});
     for (const file of ['contact.php', 'contact-lib.php']) await copyPublicFile(join('public/api', file), join(output, 'api', file));
   }
+  const nav = layout === 'pages'
+    ? model.siteNav().replace('<a class="nav-cta', '<a data-static-page href="/blog/">Блог</a><a class="nav-cta')
+    : model.siteNav();
   function htmlFor(path) {
     const seo = getPageSeo(path, model.services, model.goals, {indexable:!preview});
     const html = template.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(seo.title)}</title>`)
       .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${escape(seo.description)}" />`)
-      .replace('<div id="app"></div>', `<div id="app">${model.siteNav()}<main id="page-content" data-rendered-path="${escape(path)}">${model.content(path)}</main></div>`)
+      .replace('<div id="app"></div>', `<div id="app">${nav}<main id="page-content" data-rendered-path="${escape(path)}">${model.content(path)}</main></div>`)
       .replace('</head>', `<meta http-equiv="Content-Security-Policy" content="${escape(metaPolicy)}" />
     <link rel="canonical" href="${escape(seo.canonical)}" />
     <meta name="robots" content="${seo.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}" />

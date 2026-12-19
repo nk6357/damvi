@@ -607,7 +607,7 @@ function setupCookieNotice() {
 history.scrollRestoration = 'manual';
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="/"]');
-  if (!link || link.origin !== location.origin || link.target === '_blank' || link.hasAttribute('download') || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (!link || link.hasAttribute('data-static-page') || link.origin !== location.origin || link.target === '_blank' || link.hasAttribute('download') || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   history.replaceState({ ...history.state, damviScroll: { x: scrollX, y: scrollY } }, '');
   if (link.matches('.button-back') && history.state?.damviReturn) {

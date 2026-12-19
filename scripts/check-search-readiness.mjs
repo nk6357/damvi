@@ -84,7 +84,11 @@ for (const env of environments) {
     for (const href of internalLinks) {
       const url = new URL(href, SITE_ORIGIN);
       const path = url.pathname.replace(/\/$/, '') || '/';
-      if (model.routes.includes(path) || model.aliases[path]) {
+      if (env.name === 'pages' && href === '/blog/') {
+        const catalog = await read(join(env.root, 'blog/index.html'));
+        assert.ok(catalog.includes('id="blog-catalog"'));
+        assert.ok(catalog.includes('<meta name="robots" content="noindex, nofollow">'));
+      } else if (model.routes.includes(path) || model.aliases[path]) {
         if (url.hash) {
           const target = model.aliases[path] || path;
           const targetHtml = await read(join(env.root, htmlFile(env, target)));
