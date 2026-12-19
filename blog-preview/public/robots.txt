@@ -1,0 +1,3 @@
+# Pages use noindex via metadata and HTTP response headers.
+User-agent: *
+Allow: /
