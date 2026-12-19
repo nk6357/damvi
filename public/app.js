@@ -548,7 +548,7 @@ function setupForm(formEl = document.querySelector('#contact-form'), callbackSer
       return;
     }
     const errors = callback ? validateClient({ ...data, problem: 'Звонок', contact: 'office@damvi.ru' }) : validateClient(data);
-    if (callback && (data.name.length > 100 || !/^[\p{L}\p{M}][\p{L}\p{M} .’'-]*$/u.test(data.name))) errors.name = 'Укажите имя (до 100 символов).';
+    if (callback && ([...data.name].length > 15 || !/^[\p{L}\p{M}][\p{L}\p{M} .’'-]*$/u.test(data.name))) errors.name = 'Укажите имя (до 15 символов).';
     if (showErrors(errors)) return;
     if (pages) {
       status.classList.add('is-error');
@@ -631,10 +631,10 @@ function openCallback(trigger) {
     <p class="section-label">Связаться с damvi</p><h2 id="callback-title">Заказать звонок</h2>
     <p class="callback-note">Оставьте имя и номер. Мы перезвоним, чтобы обсудить вашу задачу.</p>
     <form class="contact-form callback-form" novalidate>
-      <div class="form-field"><label for="callback-name">Имя</label><input id="callback-name" name="name" autocomplete="given-name" maxlength="100" aria-describedby="callback-name-error" required autofocus><p id="callback-name-error" class="field-error" aria-live="polite"></p></div>
+      <div class="form-field"><label for="callback-name">Имя</label><input id="callback-name" name="name" autocomplete="given-name" maxlength="15" aria-describedby="callback-name-error" required autofocus><p id="callback-name-error" class="field-error" aria-live="polite"></p></div>
       <div class="form-field"><label for="callback-phone">Номер телефона</label><input id="callback-phone" name="phone" type="tel" autocomplete="tel" value="+7" aria-describedby="callback-phone-error" required><p id="callback-phone-error" class="field-error" aria-live="polite"></p></div>
       <div class="form-consent"><label class="consent-checkbox" for="callback-consent"><input id="callback-consent" name="consent" type="checkbox" aria-describedby="callback-consent-error" required><span>Я согласен на <a href="/consent" data-static-page target="_blank" rel="noopener">обработку персональных данных</a></span></label><p class="field-error" id="callback-consent-error" aria-live="polite"></p></div>
-      <button class="button button-red" type="submit" disabled><span class="form-submit-label">Заказать звонок</span></button>
+      <button class="button button-red button-shine" type="submit" disabled><span class="form-submit-label">Заказать звонок</span></button>
       <p class="form-status" role="status"></p>
     </form></div>`);
   dialog.querySelector('.callback-close').addEventListener('click', closeCallback);
@@ -650,6 +650,7 @@ function openCallback(trigger) {
   document.body.append(dialog);
   setupForm(dialog.querySelector('form'), slug);
   dialog.showModal();
+  setupButtonShine();
 }
 document.addEventListener('click', event => {
   const trigger = event.target.closest('button[data-request-callback]');

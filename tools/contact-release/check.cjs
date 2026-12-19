@@ -56,6 +56,17 @@ await trigger.click();
 const dialog=page.getByRole('dialog',{name:'Заказать звонок'});
 await dialog.waitFor();
 assert.ok(await dialog.evaluate(e=>e.matches(':modal')));
+const nm=dialog.getByLabel('Имя',{exact:true});
+assert.equal(await nm.getAttribute('maxlength'),'15');
+await nm.fill('Александр-Павелб');
+assert.equal((await nm.inputValue()).length,15);
+await nm.focus();
+await page.waitForFunction(()=>getComputedStyle(document.querySelector('.callback-form'),'::before').opacity==='1');
+assert.match(await dialog.locator('button[type=submit]').getAttribute('class'),/button-shine/);
+await dialog.getByLabel('Номер телефона',{exact:true}).focus();
+await page.waitForFunction(()=>getComputedStyle(document.querySelector('.callback-form'),'::after').opacity==='1');
+await nm.fill('');
+
 assert.equal(await dialog.locator('input:not([aria-hidden=true])').count(),3);
 const dimensions=await dialog.boundingBox();
 assert.ok(dimensions.x>=8&&dimensions.x+dimensions.width<=width-8&&dimensions.y>=0&&dimensions.height<height);

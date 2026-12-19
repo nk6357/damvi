@@ -59,8 +59,8 @@ function validateCallback(array $data): array {
     $name = $data['name'] ?? '';
     if (!is_string($name) || !mb_check_encoding($name, 'UTF-8')) $name = '';
     $name = trim($name);
-    if (mb_strlen($name, 'UTF-8') > 100 || !preg_match("~^[\\p{L}\\p{M}][\\p{L}\\p{M} .’'-]*$~uD", $name)) {
-        $errors['name'] = 'Укажите имя (до 100 символов).';
+    if (mb_strlen($name, 'UTF-8') > 15 || !preg_match("~^[\\p{L}\\p{M}][\\p{L}\\p{M} .’'-]*$~uD", $name)) {
+        $errors['name'] = 'Укажите имя (до 15 символов).';
     }
     $service = $data['service'] ?? '';
     if (!is_string($service) || strlen($service) > 80 || !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $service)) {
