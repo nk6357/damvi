@@ -29,7 +29,9 @@ function attribution() {
       if (!path) return;
       record = { first: article(path) || 'catalog', choice: choice.decidedAt };
     }
-    record.source = article(path) || article('/blog/' + record.source + '/');
+    const currentArticle = article(path);
+    record.firstArticle = article('/blog/' + record.firstArticle + '/') || (record.first !== 'catalog' ? record.first : '') || currentArticle;
+    record.source = currentArticle || article('/blog/' + record.source + '/');
     record.at = now;
     sessionStorage.setItem(entryKey, JSON.stringify(record));
     return record;
@@ -55,6 +57,8 @@ const actions = new Set([
   'services',
   'blog',
   'footer_form',
+  'callback_open',
+  'article_telegram',
 ]);
 function blogClick(target) {
   try {
@@ -63,6 +67,10 @@ function blogClick(target) {
     const place = from ? 'article' : services.has(path) ? 'service' : '';
     if (target.matches('.nav-toggle') && place) {
       sendGoal('blog_action_click', { place, kind: 'menu' });
+      return;
+    }
+    if (place === 'service' && target.matches('button[data-request-callback]')) {
+      sendGoal('blog_action_click', { place, kind: 'callback_open' });
       return;
     }
     if (!target.matches('a[href]')) return;
@@ -82,7 +90,7 @@ function blogClick(target) {
     let kind;
     if (url.protocol === 'tel:') kind = 'phone';
     else if (url.protocol === 'mailto:') kind = 'email';
-    else if (url.origin === 'https://t.me' && url.pathname === '/nk6357') kind = 'telegram';
+    else if (url.origin === 'https://t.me' && url.pathname === '/nk6357') kind = target.hasAttribute('data-blog-telegram') ? 'article_telegram' : 'telegram';
     else if (!local) return;
     else if (target.matches('.button-back')) kind = 'back';
     else if (url.hash === '#contact-form') {

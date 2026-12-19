@@ -96,6 +96,20 @@ with tempfile.TemporaryDirectory(prefix='damvi-mail-test-') as directory:
         assert request({**PAYLOAD, 'problem': ''})[0] == 429, 'Invalid-input flood was not limited'
         reset()
 
+        callback = {'type': 'callback', 'service': 'geo', 'name': 'Тест Анна', 'phone': PAYLOAD['phone'], 'consent': True, 'website': ''}
+        for changes in [{'name': ''}, {'name': []}, {'name': 'А' * 101}, {'consent': False},
+                        {'website': 'filled'}, {'service': ''}, {'phone': '+7'}, {'extra': 'not supported'}]:
+            assert request({**callback, **changes})[0] == 422, changes
+        assert request(callback, headers={'Origin': 'https://example.test'})[0] == 403
+        assert request(callback)[0] == 200 and len(messages()) == 1
+        callback_mail = BytesParser(policy=email.policy.default).parsebytes(messages()[0]['message'].encode())
+        assert str(callback_mail['Subject']) == 'Обратный звонок с сайта'
+        assert 'Тест Анна' in callback_mail.get_body(preferencelist=('plain',)).get_content()
+        assert 'https://damvi.ru/services/geo' in callback_mail.get_body(preferencelist=('html',)).get_content()
+        assert request()[0] == 200
+        assert request(callback)[0] == 429 and len(messages()) == 2, 'Callback must share the main form quota'
+        reset()
+
         # Two immediate valid requests; the next one must not reach the MTA.
         assert request()[0] == 200
         assert request({**PAYLOAD, 'contact': 'client@example.test'})[0] == 200

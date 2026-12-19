@@ -3,7 +3,7 @@ import { relatedServiceSlugs, serviceSearchLabels, getServiceFaq } from './servi
 import { agencyProfile, homeFaq, goalContent } from './search-content.js';
 
 const config = {
-  contacts: { email: '', telegram: { label: '@nk6357', url: 'https://t.me/nk6357' }, phone: '' },
+  contacts: { email: 'office@damvi.ru', telegram: { label: '@nk6357', url: 'https://t.me/nk6357' }, phone: '+7 (952) 660 71 61' },
   services: [
     {
       slug: 'websites', name: 'Разработка сайтов', display: 'РАЗРАБОТКА САЙТОВ', price: 'от 15 000 ₽',
@@ -149,10 +149,10 @@ function siteNav() {
 
 function footer() {
   const contacts = [
-    config.contacts.email && `<a href="mailto:${escape(config.contacts.email)}">${escape(config.contacts.email)}</a>`,
-    config.contacts.telegram && `<a href="${escape(config.contacts.telegram.url)}" target="_blank" rel="noreferrer">Telegram</a>`,
-    config.contacts.phone && `<a href="tel:${escape(config.contacts.phone.replace(/\s/g, ''))}">${escape(config.contacts.phone)}</a>`
-  ].filter(Boolean).join('');
+    `<a href="tel:+79526607161">${escape(config.contacts.phone)}</a>`,
+    `<a href="${escape(config.contacts.telegram.url)}" target="_blank" rel="noreferrer">Telegram</a>`,
+    `<a href="mailto:${escape(config.contacts.email)}">${escape(config.contacts.email)}</a>`
+  ].join('');
   return `<footer class="site-footer"><div class="footer-grid"><div class="footer-brand"><img loading="lazy" src="/assets/damvi-logo-white.svg" width="4096" height="1365" alt="Damvi" /><p>Агентство цифровых решений для бизнеса</p></div><div class="footer-contact">${contacts ? `<address id="contacts"><p class="footer-label">Контакты</p>${contacts}</address>` : ''}<nav class="footer-legal" aria-label="Правовые документы"><a href="/privacy">Политика обработки данных</a><a href="/consent">Согласие на обработку данных</a><a href="/legal">Информация об исполнителе</a></nav></div></div><div class="footer-bottom">© ${new Date().getFullYear()} Damvi</div></footer>`;
 }
 
@@ -217,7 +217,7 @@ function goalScenarios(slug) {
 function serviceDetails(service) {
   const telegram = telegramDraft(`Здравствуйте! Хочу обсудить задачу связанную с услугой "${service.name}"`);
   const entryPriceNote = service.price.startsWith('от ') ? '<p class="entry-price-note">Цена с пометкой «от» — это минимальный бюджет входа в разработку или продвижение. Точная стоимость зависит от объёма и сложности задачи и фиксируется до начала работ.</p>' : '';
-  return `<section class="service-detail"><div class="service-detail-intro"><p class="section-label">Решение под задачу бизнеса</p><h2 class="direction-title">${brandText(service.title)}</h2><p class="service-summary">${escape(service.subtitle)}</p><dl class="service-facts">${service.facts.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>${entryPriceNote}</div><div class="service-detail-body">${service.sections.map(renderServiceSection).join('')}${renderServiceSearchContent(service)}</div><div class="service-write"><a class="button button-red button-shine" href="${escape(telegram.href)}" target="_blank" rel="noreferrer">Написать в Telegram</a><a class="button button-red button-shine" href="/#contact-form">Связаться</a></div><div class="service-cta-panel"><div><p class="section-label">Обсудим вашу задачу</p><h3>${escape(service.cta)}</h3></div></div></section>`;
+  return `<section class="service-detail"><div class="service-detail-intro"><p class="section-label">Решение под задачу бизнеса</p><h2 class="direction-title">${brandText(service.title)}</h2><p class="service-summary">${escape(service.subtitle)}</p><dl class="service-facts">${service.facts.map(([label, value]) => `<div><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`).join('')}</dl>${entryPriceNote}</div><div class="service-detail-body">${service.sections.map(renderServiceSection).join('')}${renderServiceSearchContent(service)}</div><div class="service-write"><a class="button button-red button-shine" href="${escape(telegram.href)}" target="_blank" rel="noreferrer">Написать в Telegram</a><button type="button" class="button button-red button-shine" data-request-callback="${escape(service.slug)}" aria-haspopup="dialog">Заказать звонок</button></div><div class="service-cta-panel"><div><p class="section-label">Обсудим вашу задачу</p><h3>${escape(service.cta)}</h3></div></div></section>`;
 }
 
 function telegramDraft(message) {
@@ -283,7 +283,7 @@ function servicePage(slug) {
 function otherPage() { return `${innerHeader('Другие направления', 'НАПРАВЛЕНИЕ', '/#services', 'direction-title')}<section class="services-section other-directions"><div class="section-heading"><div><p class="section-label">Дополнительные решения</p><h2 class="direction-title">Другие направления</h2></div><div class="section-heading-copy"><p>Берёмся за задачи, которым нужен отдельный цифровой продукт, интеграция, аналитика, дизайн или контент.</p><p>Цена «от» — минимальная стоимость входа. Точный бюджет фиксируем после уточнения объёма и сложности.</p></div></div>${servicesRows(config.otherServices, 'compact')}</section>${footer()}`; }
 function projectsPage() {
   const cards = config.projects.map(project => `<article class="project-card" id="${escape(project.slug)}"><p class="project-type">${escape(project.type)}</p><h3 class="direction-title">${escape(project.name)}</h3><p class="project-description">${escape(project.description)}</p><dl class="project-case-details" id="case-${escape(project.slug)}">${project.caseDetails.map(([label, text]) => `<div><dt>${escape(label)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl><a class="button button-red" href="${escape(project.url)}" target="_blank" rel="noreferrer">Открыть проект</a></article>`).join('');
-  return `${innerHeader('Наши работы', '', '/#works', 'direction-title')}<section class="projects-page"><div class="section-heading"><div><p class="section-label">Реализованные проекты</p><h2>НАШИ РАБОТЫ</h2></div><div class="section-heading-copy"><p>Сайты и цифровые продукты, которые уже работают для бизнеса.</p></div></div><div class="projects-grid">${cards}</div></section>${footer()}`;
+  return `${innerHeader('Наши работы', 'ПОРТФОЛИО DAMVI', '/#works', 'direction-title')}<section class="projects-page"><div class="section-heading projects-heading"><h2>НАШИ РАБОТЫ</h2><p>Сайты и цифровые продукты, которые уже работают для бизнеса.</p></div><div class="projects-grid">${cards}</div></section>${footer()}`;
 }
 function legalPage(doc) {
   const paragraphs = doc.text.split(/\n/).filter(Boolean).slice(1).map(line => {
@@ -471,11 +471,13 @@ function validateClient(data) {
   }
   return errors;
 }
-function setupForm() {
-  const formEl = document.querySelector('#contact-form');
+function setupForm(formEl = document.querySelector('#contact-form'), callbackService = '') {
   if (!formEl) return;
+  const callback = Boolean(callbackService);
+  const fields = callback ? ['name', 'phone', 'consent'] : ['problem', 'contact', 'phone', 'consent'];
+  const actionLabel = callback ? 'Заказать звонок' : 'Обсудить задачу';
   const problem = formEl.elements.problem;
-  formEl.addEventListener('pointerdown', event => {
+  if (problem) formEl.addEventListener('pointerdown', event => {
     if (event.target === problem || event.target.closest('input, button, a, label')) return;
     const rect = problem.getBoundingClientRect();
     if (event.clientX >= rect.left - 6 && event.clientX <= rect.right + 6 && event.clientY >= rect.top - 6 && event.clientY <= rect.bottom + 6) {
@@ -488,7 +490,7 @@ function setupForm() {
   const button = formEl.querySelector('button[type="submit"]');
   button.disabled = false;
   const buttonLabel = button.querySelector('.form-submit-label');
-  const status = formEl.querySelector('#form-status');
+  const status = formEl.querySelector('.form-status');
   const phone = formEl.elements.phone;
   const placeCaretAfterPrefix = () => {
     if (!phone.value) phone.value = '+7';
@@ -510,10 +512,10 @@ function setupForm() {
 
   function showErrors(errors) {
     let firstInvalid;
-    for (const key of ['problem', 'contact', 'phone', 'consent']) {
+    for (const key of fields) {
       const message = errors[key] || '';
       const field = formEl.elements[key];
-      formEl.querySelector('#' + key + '-error').textContent = message;
+      formEl.querySelector('#' + field.id + '-error').textContent = message;
       field.setAttribute('aria-invalid', String(Boolean(message)));
       if (message && !firstInvalid) firstInvalid = field;
     }
@@ -524,7 +526,14 @@ function setupForm() {
   formEl.addEventListener('submit', async event => {
     event.preventDefault();
     if (button.disabled) return;
-    const data = {
+    const data = callback ? {
+      type: 'callback',
+      service: callbackService,
+      name: formEl.elements.name.value.trim(),
+      phone: formEl.elements.phone.value.trim(),
+      consent: formEl.elements.consent.checked,
+      website: trap.value
+    } : {
       problem: formEl.elements.problem.value.trim(),
       contact: formEl.elements.contact.value.trim(),
       phone: formEl.elements.phone.value.trim(),
@@ -538,7 +547,9 @@ function setupForm() {
       status.textContent = 'Для безопасной отправки заявки откройте https://damvi.ru. Защищённое соединение должно быть доступно.';
       return;
     }
-    if (showErrors(validateClient(data))) return;
+    const errors = callback ? validateClient({ ...data, problem: 'Звонок', contact: 'office@damvi.ru' }) : validateClient(data);
+    if (callback && (data.name.length > 100 || !/^[\p{L}\p{M}][\p{L}\p{M} .’'-]*$/u.test(data.name))) errors.name = 'Укажите имя (до 100 символов).';
+    if (showErrors(errors)) return;
     if (pages) {
       status.classList.add('is-error');
       status.textContent = 'Это тестовая версия сайта. Отправка формы будет доступна на основном сайте. Напишите на office@damvi.ru.';
@@ -563,11 +574,11 @@ function setupForm() {
         <svg class="form-confirmation-check" viewBox="0 0 64 64" aria-hidden="true">
           <path d="M15 33l11 11 23-25" pathLength="1" />
         </svg>
-        <p><strong>Заявка отправлена</strong></p>
-        <p>Напишем вам по указанному контакту.</p>
+        <p><strong>${callback ? 'Звонок заказан' : 'Заявка отправлена'}</strong></p>
+        <p>${callback ? 'Позвоним на указанный номер.' : 'Напишем вам по указанному контакту.'}</p>
       </div>`;
       formEl.querySelector('.form-confirmation').focus({ preventScroll: true });
-      window.setTimeout(() => {
+      if (!callback) window.setTimeout(() => {
         if (!formEl.isConnected) return;
         const restoreFocus = formEl.contains(document.activeElement);
         formEl.outerHTML = form();
@@ -580,7 +591,7 @@ function setupForm() {
       status.textContent = fallback;
     } finally {
       button.disabled = false;
-      buttonLabel.textContent = 'Обсудить задачу';
+      buttonLabel.textContent = actionLabel;
     }
   });
 }
@@ -604,6 +615,48 @@ function setupCookieNotice() {
   });
   document.body.append(notice);
 }
+// One native dialog, opened from any current service including SPA navigation.
+let activeCallback;
+function closeCallback() { activeCallback?.close(); }
+
+function openCallback(trigger) {
+  if (activeCallback?.open) return;
+  const slug = trigger.dataset.requestCallback;
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return;
+  const dialog = document.createElement('dialog');
+  dialog.className = 'callback-dialog';
+  dialog.setAttribute('aria-labelledby', 'callback-title');
+  dialog.innerHTML = withBasePath(`<div class="callback-inner">
+    <button class="callback-close" type="button" aria-label="Закрыть окно">×</button>
+    <p class="section-label">Связаться с damvi</p><h2 id="callback-title">Заказать звонок</h2>
+    <p class="callback-note">Оставьте имя и номер. Мы перезвоним, чтобы обсудить вашу задачу.</p>
+    <form class="contact-form callback-form" novalidate>
+      <div class="form-field"><label for="callback-name">Имя</label><input id="callback-name" name="name" autocomplete="given-name" maxlength="100" aria-describedby="callback-name-error" required autofocus><p id="callback-name-error" class="field-error" aria-live="polite"></p></div>
+      <div class="form-field"><label for="callback-phone">Номер телефона</label><input id="callback-phone" name="phone" type="tel" autocomplete="tel" value="+7" aria-describedby="callback-phone-error" required><p id="callback-phone-error" class="field-error" aria-live="polite"></p></div>
+      <div class="form-consent"><label class="consent-checkbox" for="callback-consent"><input id="callback-consent" name="consent" type="checkbox" aria-describedby="callback-consent-error" required><span>Я согласен на <a href="/consent" data-static-page target="_blank" rel="noopener">обработку персональных данных</a></span></label><p class="field-error" id="callback-consent-error" aria-live="polite"></p></div>
+      <button class="button button-red" type="submit" disabled><span class="form-submit-label">Заказать звонок</span></button>
+      <p class="form-status" role="status"></p>
+    </form></div>`);
+  dialog.querySelector('.callback-close').addEventListener('click', closeCallback);
+  let fromBackdrop = false;
+  dialog.addEventListener('pointerdown', event => { fromBackdrop = event.target === dialog; });
+  dialog.addEventListener('click', event => { if (fromBackdrop && event.target === dialog) closeCallback(); });
+  dialog.addEventListener('close', () => {
+    dialog.remove();
+    if (activeCallback === dialog) activeCallback = undefined;
+    if (trigger.isConnected) trigger.focus({ preventScroll: true });
+  }, { once: true });
+  activeCallback = dialog;
+  document.body.append(dialog);
+  setupForm(dialog.querySelector('form'), slug);
+  dialog.showModal();
+}
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('button[data-request-callback]');
+  if (trigger) openCallback(trigger);
+});
+window.addEventListener('popstate', closeCallback);
+
 history.scrollRestoration = 'manual';
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="/"]');

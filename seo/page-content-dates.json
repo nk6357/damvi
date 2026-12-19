@@ -1,106 +1,106 @@
 {
   "/": {
-    "date": "2026-11-23",
-    "hash": "c8c42a61953be9290599102f5d1b3b8f625f7477bea1bc07c66f532b63ffc881"
+    "date": "2026-12-20",
+    "hash": "ec0ee5041c0157c91a6c189eb18244744253e1a30ffa9d904dda4f2c055e9313"
   },
   "/projects": {
-    "date": "2026-11-24",
-    "hash": "64f1268511f7d40adf1c8d7952f46c9550e432c24025e6abdced8aa56f634381"
+    "date": "2026-12-20",
+    "hash": "f89cd62ab5ad274edd4ed7a78e70aa576916586e5a7ee32e3b94995b2b9846bb"
   },
   "/services/other": {
-    "date": "2026-11-24",
-    "hash": "9148099b55b296d63a49637289d3ebed675a9f7673f215a9cdeac4230b6697b1"
+    "date": "2026-12-20",
+    "hash": "5a80b27c7d060a66a50a0284b560c8d5ef824350cc7fe623fb9a065ce1ed0ed6"
   },
   "/services/websites": {
-    "date": "2026-11-24",
-    "hash": "6091fa1c010a8cccd442929cf3e7b3a2bd565caa47a752690948869e133ed049"
+    "date": "2026-12-20",
+    "hash": "74593fa93e204eb2566827dcaf64938ffe669c5e99a5a8f9f56b178ac2092ce6"
   },
   "/services/chatbots": {
-    "date": "2026-11-24",
-    "hash": "94e6795233c1996c37c841c3eed10f44004709e3b776e1a84d8067609e393902"
+    "date": "2026-12-20",
+    "hash": "fb52b49f6225e550970a01bd1efe61f35ddd054403e144cd0ae69682f4f1d97e"
   },
   "/services/ai-automation": {
-    "date": "2026-11-24",
-    "hash": "ad277c3b7ebc40a3bc60b257619ea0618c1d20c0ebd18bbd72d4ef312773e3dc"
+    "date": "2026-12-20",
+    "hash": "8e26b04d0d1cc22faa458b4d2fe75a0dfa81806c796b7f5bca7da5ecea0c297e"
   },
   "/services/geo": {
-    "date": "2026-11-24",
-    "hash": "29e1987f8b3edbe701b0175ef5eb26e49cc28e38ca3c91526979c8a2dd37a4ab"
+    "date": "2026-12-20",
+    "hash": "66dd6f068e026ff3d114a616d2fd78f8aee3e074679aadcbcaad664b002a9d68"
   },
   "/services/seo": {
-    "date": "2026-11-24",
-    "hash": "c958f22d767d7b9a0d21a9a843ac073da44693947389a7fc1b5c20b982b1a95a"
+    "date": "2026-12-20",
+    "hash": "e9956890890f6c319c38d38a4de01da6639e55271fc40c043910627c14159c79"
   },
   "/services/seo-blog": {
-    "date": "2026-11-24",
-    "hash": "cd96743245fb841a42ef47e885c125c74edf826a0ff0f5fd37f1a6cda0be8fbc"
+    "date": "2026-12-20",
+    "hash": "c376095ad3c550ec82e48fbaa05202a444d4b55e5dbe22d6cf3bd7041b511815"
   },
   "/services/web-apps": {
-    "date": "2026-11-24",
-    "hash": "4de058bac2d6be6b994580a35fae6559f0b1c9c9f5d76ba17124a24683b8cdde"
+    "date": "2026-12-20",
+    "hash": "84691b0c2f6673d3a5efa3c2568f5170efb11ace5ad72352ae2dd2a7f2f541c7"
   },
   "/services/mvp-prototypes": {
-    "date": "2026-11-24",
-    "hash": "1ca6b2626b4f5e1a14748080da8de9c683d1e4988926e6319d1f9eb5d2e37248"
+    "date": "2026-12-20",
+    "hash": "fd05b65c1a0b98e524474b8cb59a05c38699f04b15021512f8ad1d6989b81133"
   },
   "/services/mobile-apps": {
-    "date": "2026-11-24",
-    "hash": "59ab72664d0afad5389e34f42c15648efab9bfc31c49b1a8d74fabde552a8b7f"
+    "date": "2026-12-20",
+    "hash": "83c5865a6c2d64b8467bd306ec3588c4bc5b6c82d6b3eb55c11a02144994c7ce"
   },
   "/services/desktop-apps": {
-    "date": "2026-11-24",
-    "hash": "8168d91b9383fdebb0fecff890b8283ce9286076556bc33b647ced8adf544b2c"
+    "date": "2026-12-20",
+    "hash": "43cc2edf882ab25a463e19a43f5b555c90e1e0e2eb4d2cda406e222dd671833c"
   },
   "/services/mini-apps": {
-    "date": "2026-11-24",
-    "hash": "56ebe0bca83250545188f92c1c9464c50e447237a8b3bb39b402b5d66de9a0d8"
+    "date": "2026-12-20",
+    "hash": "3573116dacfb42e78abd13f286421dbd538348038f4fa7229ef08f1d2fc587fa"
   },
   "/services/custom-crm": {
-    "date": "2026-11-24",
-    "hash": "89fb510f00a47954298b12fe54c9ae9bc358833b57759cffee8b08a301bb1509"
+    "date": "2026-12-20",
+    "hash": "cccc80fff0bea991647815088e08a388c3aed697890d8fd482e2fa175ce29cd1"
   },
   "/services/integrations": {
-    "date": "2026-11-24",
-    "hash": "e159ff67a2c474685b41d9cbd71c9bcca26b0cfe472a052bdb23ac86346ccf2f"
+    "date": "2026-12-20",
+    "hash": "54db6d22afed31755d68a0dce47d2bd3f7f52908092132a5cb161ee134254297"
   },
   "/services/data-parsers": {
-    "date": "2026-11-24",
-    "hash": "ff383739054cf80ea48f17ac10db2f64b96af324e843993a2414ff441d3ab6fc"
+    "date": "2026-12-20",
+    "hash": "c6defff2dc0bca04d5bf6c395d1baef645b4447a95e99580e74ec32bc5f2b385"
   },
   "/services/web-analytics": {
-    "date": "2026-11-24",
-    "hash": "722d1309c3ff19538629f400101318cca57c254aecb65dfba8da83753a51a7aa"
+    "date": "2026-12-20",
+    "hash": "d5088bd645bd3ec0347c648d0572d873a2a24d7643c7de47bbf2dafcf131f76c"
   },
   "/services/conversion-optimization": {
-    "date": "2026-11-24",
-    "hash": "263a081953b421179f70ae28f69f39fbfe6a79fdbc7a206b53895731a5352355"
+    "date": "2026-12-20",
+    "hash": "b59da17e52d00b9307e757c48eac42e9ddefc713cf6743d638b9ad6504f51fb3"
   },
   "/services/web-design": {
-    "date": "2026-11-24",
-    "hash": "0e3076c8e8295ff4636a0dc30cdb115c8da65308c73b1be1219902ce8344ad81"
+    "date": "2026-12-20",
+    "hash": "84c225e29079552226d6a864f208a2a86184e3bada45fa8256ba069baa1ab9d9"
   },
   "/goals/more-clients": {
-    "date": "2026-11-24",
-    "hash": "a45d61dd166180f226c0f8ac25615e0ae2a1405b42a9c5c2da264e9bb1f7b1e9"
+    "date": "2026-12-20",
+    "hash": "884d556c22ab555a330466a98523ac8cb3fae4e9176c3295a69c2ba6e09806b5"
   },
   "/goals/less-manual-work": {
-    "date": "2026-11-24",
-    "hash": "4695b80715dcd7aeca7f001a138f46f8771705001d6082505105ffafd2875e95"
+    "date": "2026-12-20",
+    "hash": "bd0d36dbf9bb7171b3e95f9f02b5b10eb0b3f298032f2c0cdc3bfd43b669c014"
   },
   "/goals/launch-product": {
-    "date": "2026-11-23",
-    "hash": "c3b4e5459427449f3c48653001c8a9cbf8ea251715a6f440a3ba6831393edd62"
+    "date": "2026-12-20",
+    "hash": "e98f859142bafe61576125ccc9202c1f8d732d572dbfa93934232f8a750309a6"
   },
   "/privacy": {
-    "date": "2026-11-24",
-    "hash": "94dcd94b8232c489d64bb3efe5871c1f0141e731082554504d52f175b497c6b2"
+    "date": "2026-12-20",
+    "hash": "552816eaf553dbfee171f0e23110b82359c069e98f41dab56c487533a6df9a9b"
   },
   "/consent": {
-    "date": "2026-11-23",
-    "hash": "b377221fcb6c16738800b3eb474051bf9966477320770318210faf225f650584"
+    "date": "2026-12-20",
+    "hash": "535d7fc53883845a1b231cb3a11507342b6c002fa1c49306f0baeeb373a7b349"
   },
   "/legal": {
-    "date": "2026-11-23",
-    "hash": "c7df36ab55f509dd1b33ee85fe5e4d9ceb240266ebcb986a5e2e35e79308cefa"
+    "date": "2026-12-20",
+    "hash": "404358927959536b6ad330cdb24d87ac52327a5e518a8f44d62d48e16b43dd65"
   }
 }

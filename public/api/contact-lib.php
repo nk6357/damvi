@@ -10,6 +10,7 @@ function respond(int $status, array $body): never {
 }
 
 function validate(array $data): array {
+    if (($data['type'] ?? null) === 'callback') return validateCallback($data);
     $errors = []; $fields = [];
     if (array_diff(array_keys($data), ['problem', 'contact', 'phone', 'website', 'consent'])) $errors['problem'] = 'Запрос содержит недопустимые поля.';
     foreach (['problem', 'contact', 'phone', 'website'] as $key) {
@@ -41,6 +42,31 @@ function validate(array $data): array {
         elseif (!preg_match('/^\+7[0-9 ().-]{10,30}$/D', $fields['phone']) || !preg_match('/^7\d{10}$/D', preg_replace('/\D/', '', $fields['phone']))) $errors['phone'] = 'Введите 10 цифр после +7.';
     }
     return [$fields, $errors];
+}
+
+// Use the original phone, honeypot and consent rules for both forms.
+function validateCallback(array $data): array {
+    [$fields, $errors] = validate([
+        'problem' => 'Обратный звонок',
+        'contact' => 'office@damvi.ru',
+        'phone' => $data['phone'] ?? '',
+        'website' => $data['website'] ?? '',
+        'consent' => $data['consent'] ?? false,
+    ]);
+    if (array_diff(array_keys($data), ['type', 'service', 'name', 'phone', 'website', 'consent'])) {
+        $errors['problem'] = 'Запрос содержит недопустимые поля.';
+    }
+    $name = $data['name'] ?? '';
+    if (!is_string($name) || !mb_check_encoding($name, 'UTF-8')) $name = '';
+    $name = trim($name);
+    if (mb_strlen($name, 'UTF-8') > 100 || !preg_match("~^[\\p{L}\\p{M}][\\p{L}\\p{M} .’'-]*$~uD", $name)) {
+        $errors['name'] = 'Укажите имя (до 100 символов).';
+    }
+    $service = $data['service'] ?? '';
+    if (!is_string($service) || strlen($service) > 80 || !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $service)) {
+        $errors['problem'] = 'Не удалось определить услугу.';
+    }
+    return [['type' => 'callback', 'name' => $name, 'service' => $service, 'phone' => $fields['phone']], $errors];
 }
 
 // Two-successful-send burst; the second acceptance starts a 600-second cooldown.
@@ -127,22 +153,33 @@ function compose(array $fields, int $now): array {
     $escape = static fn(string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
     $phone = '+' . preg_replace('/\D/', '', $fields['phone']);
     $received = gmdate('Y-m-d\TH:i:s\Z', $now);
-    $plain = "Заявка с сайта 🔥\n\nОпишите, что мешает бизнесу зарабатывать:\n{$fields['problem']}\n\nКуда вам ответить?\n{$fields['contact']}\n\nНомер для связи:\n{$phone}\n\nСогласие на обработку персональных данных: подтверждено отдельным флажком.\nВерсия согласия: 2026-11-23.3\nПолучено (UTC): {$received}\n";
-    $html = '<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:24px;background:#f5f5f5;color:#171717;font-family:Arial,Helvetica,sans-serif">'
-        . '<table role="presentation" style="width:100%;max-width:640px;margin:0 auto;border-collapse:collapse"><tr><td style="padding:24px;background:#fff;border:1px solid #e5e5e5;border-radius:20px;word-break:break-word">'
-        . '<h1 style="margin:0 0 24px;font-size:26px;line-height:1.2"><strong>Заявка с сайта 🔥</strong></h1>'
-        . '<p><strong>Опишите, что мешает бизнесу зарабатывать</strong></p><p>' . nl2br($escape($fields['problem']), false) . '</p>'
-        . '<p><strong>Куда вам ответить?</strong></p><p>' . $escape($fields['contact']) . '</p>'
-        . '<p><strong>Номер для связи</strong></p><p><a href="tel:' . $escape($phone) . '" style="color:#E63946;font-size:20px">' . $escape($fields['phone']) . '</a></p>'
-        . '<p style="margin-top:24px;font-size:12px;color:#666">Согласие на обработку персональных данных подтверждено отдельным флажком.<br>Версия согласия: 2026-11-23.3<br>Получено (UTC): ' . $received . '</p>'
-        . '</td></tr></table></body></html>';
+    $subject = 'Заявка с сайта 🔥';
+    if (($fields['type'] ?? null) === 'callback') {
+        $subject = 'Обратный звонок с сайта';
+        $plain = "Обратный звонок с сайта\n\nИмя: {$fields['name']}\nТелефон: {$phone}\nУслуга: https://damvi.ru/services/{$fields['service']}\n\nСогласие на обработку персональных данных: подтверждено отдельным флажком.\nВерсия согласия: 2026-12-20.1\nПолучено (UTC): {$received}\n";
+        $html = '<!doctype html><html lang="ru"><meta charset="utf-8"><h1>Обратный звонок с сайта</h1>'
+            . '<p>Имя: ' . $escape($fields['name']) . '</p>'
+            . '<p>Телефон: <a href="tel:' . $escape($phone) . '">' . $escape($fields['phone']) . '</a></p>'
+            . '<p>Услуга: <a href="https://damvi.ru/services/' . $escape($fields['service']) . '">' . $escape($fields['service']) . '</a></p>'
+            . '<p>Согласие на обработку персональных данных подтверждено отдельным флажком.<br>Версия согласия: 2026-12-20.1<br>Получено (UTC): ' . $received . '</p></html>';
+    } else {
+        $plain = "Заявка с сайта 🔥\n\nОпишите, что мешает бизнесу зарабатывать:\n{$fields['problem']}\n\nКуда вам ответить?\n{$fields['contact']}\n\nНомер для связи:\n{$phone}\n\nСогласие на обработку персональных данных: подтверждено отдельным флажком.\nВерсия согласия: 2026-12-20.1\nПолучено (UTC): {$received}\n";
+        $html = '<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:24px;background:#f5f5f5;color:#171717;font-family:Arial,Helvetica,sans-serif">'
+            . '<table role="presentation" style="width:100%;max-width:640px;margin:0 auto;border-collapse:collapse"><tr><td style="padding:24px;background:#fff;border:1px solid #e5e5e5;border-radius:20px;word-break:break-word">'
+            . '<h1 style="margin:0 0 24px;font-size:26px;line-height:1.2"><strong>Заявка с сайта 🔥</strong></h1>'
+            . '<p><strong>Опишите, что мешает бизнесу зарабатывать</strong></p><p>' . nl2br($escape($fields['problem']), false) . '</p>'
+            . '<p><strong>Куда вам ответить?</strong></p><p>' . $escape($fields['contact']) . '</p>'
+            . '<p><strong>Номер для связи</strong></p><p><a href="tel:' . $escape($phone) . '" style="color:#E63946;font-size:20px">' . $escape($fields['phone']) . '</a></p>'
+            . '<p style="margin-top:24px;font-size:12px;color:#666">Согласие на обработку персональных данных подтверждено отдельным флажком.<br>Версия согласия: 2026-12-20.1<br>Получено (UTC): ' . $received . '</p>'
+            . '</td></tr></table></body></html>';
+    }
     $boundary = 'damvi_' . bin2hex(random_bytes(24));
     $body = '';
     foreach (['text/plain' => $plain, 'text/html' => $html] as $type => $content) {
         $body .= '--' . $boundary . "\r\nContent-Type: {$type}; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($content), 76, "\r\n") . "\r\n";
     }
     $body .= '--' . $boundary . "--\r\n";
-    return ['subject' => '=?UTF-8?B?' . base64_encode('Заявка с сайта 🔥') . '?=', 'body' => $body, 'headers' => [
+    return ['subject' => '=?UTF-8?B?' . base64_encode($subject) . '?=', 'body' => $body, 'headers' => [
         'From' => 'Damvi <office@damvi.ru>',
         'MIME-Version' => '1.0',
         'Content-Type' => 'multipart/alternative; boundary="' . $boundary . '"',

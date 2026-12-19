@@ -22,7 +22,7 @@ edit("new Set(['button_click'", "new Set(['blog_article_open','blog_action_click
 edit(" : '/404';"," : blogPath(input.pathname) || '/404';")
 edit("export function trackGoal(name, details = {}) {", """export function trackGoal(name, details = {}) {
   sendGoal(name, details);
-  if (name === 'lead_success') sendGoal('blog_lead_success');
+  if (name === 'lead_success') sendGoal('blog_lead_success', details);
 }
 function sendGoal(name, details = {}) {""")
 edit("  if (!ready) { if (pending.length", """  if (name.startsWith('blog_')) {
@@ -30,7 +30,10 @@ edit("  if (!ready) { if (pending.length", """  if (name.startsWith('blog_')) {
     if (!context) return;
     for (const key of Object.keys(params)) delete params[key];
     params.blog_entry = context.first;
+    if (name === 'blog_lead_success' && !context.source) return;
     if (context.source) params.blog_source = context.source;
+    if (context.firstArticle) params.blog_first_article = context.firstArticle;
+    if (name === 'blog_lead_success' && ['main', 'callback'].includes(details.leadType)) params.blog_lead_type = details.leadType;
     if (details.target && article('/blog/' + details.target + '/') === details.target) params.blog_target = details.target;
     if (places.has(details.place)) params.blog_place = details.place;
     if (actions.has(details.kind)) params.blog_action = details.kind;
