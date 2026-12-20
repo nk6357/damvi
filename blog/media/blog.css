@@ -269,7 +269,10 @@ html:has(.callback-dialog[open]) { overflow: hidden; }
 .contents .card.project-card .more { position: static; }
 .contents .card.project-card .more::after { content: ""; position: absolute; inset: 0; z-index: 1; cursor: pointer; border-radius: inherit; }
 .contents .card.project-card h3 a { position: relative; z-index: 2; }
-.contents .card.project-card:focus-within { outline: 2px solid var(--red); outline-offset: 3px; }
+/* Keep keyboard focus visible without an outline around the whole tile. */
+.contents .card.project-card :is(h3 a, .more):focus { outline: none; box-shadow: none; }
+.contents .card.project-card h3 a:focus-visible { color: var(--red); text-decoration: underline; text-underline-offset: .13em; }
+.contents .card.project-card .more:focus-visible { text-decoration: underline; text-underline-offset: .18em; }
 
 /* The footer keeps contacts central and separates policy and analytics links. */
 .site-footer .footer-contact { display: contents; }
