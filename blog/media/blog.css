@@ -263,3 +263,10 @@ html:has(.callback-dialog[open]) { overflow: hidden; }
 .story .article-telegram { margin-block: clamp(28px, 5vw, 56px); }
 .story .article-telegram .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; text-align: center; white-space: normal; max-width: 100%; }
 @media (max-width: 600px) { .story .article-telegram .button { width: 100%; } }
+
+/* Stretch the genuine article link: normal clicks, new tabs and keyboard all work. */
+.contents .card.project-card { position: relative; }
+.contents .card.project-card .more { position: static; }
+.contents .card.project-card .more::after { content: ""; position: absolute; inset: 0; z-index: 1; cursor: pointer; border-radius: inherit; }
+.contents .card.project-card h3 a { position: relative; z-index: 2; }
+.contents .card.project-card:focus-within { outline: 2px solid var(--red); outline-offset: 3px; }

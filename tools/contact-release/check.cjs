@@ -49,7 +49,42 @@ await page.locator('[data-blog-telegram]').click();
 assert.ok((await page.evaluate(()=>window.tags)).some(x=>x[2]==='blog_action_click'&&x[3].blog_action==='article_telegram'));
 await page.goto('https://damvi.ru'+second);
 await page.waitForFunction(()=>window.tags?.some(x=>x[1]==='hit'));
+if(width===1440 || width===390) {
+  async function blankCard() {
+    const card=page.locator('.card.project-card').first();
+    await card.waitFor();
+    await card.scrollIntoViewIfNeeded();
+    const href=await card.locator('a.more').evaluate(e=>e.href);
+    const pos=await card.boundingBox();
+    assert.ok(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.matches('a.more'),{x:pos.x+12,y:pos.y+28}));
+    await page.mouse.click(pos.x+12,pos.y+28);
+    await page.waitForURL(href);
+    assert.ok(await page.locator('#article-title').count());
+  }
+  await page.goto('https://damvi.ru/blog/');
+  await blankCard();
+  await page.goto('https://damvi.ru/blog/page/2/');
+  await blankCard();
+  await page.goto('https://damvi.ru/blog/');
+  await page.locator('#blog-query').fill('доставка');
+  await page.locator('#blog-query').press('Enter');
+  await page.waitForFunction(()=>location.hash.includes('q=')&&!document.querySelector('#blog-catalog').hasAttribute('aria-busy'));
+  await blankCard();
+  await page.evaluate(()=>sessionStorage.removeItem('damvi-blog-entry-v1'));
+  await page.goto('https://damvi.ru'+sample);
+  await page.waitForFunction(()=>window.tags?.some(x=>x[1]==='hit'));
+  await page.goto('https://damvi.ru'+second);
+}
 await page.goto('https://damvi.ru/services/geo');
+for(const q of await page.locator('details.service-faq-item > summary').all()) {
+  await q.scrollIntoViewIfNeeded();
+  const box=await q.boundingBox();
+  await q.click({position:{x:box.width-10,y:6}});
+  assert.equal(await q.evaluate(el=>el.parentElement.open),true);
+  await q.press('Enter');
+  assert.equal(await q.evaluate(el=>el.parentElement.open),false);
+}
+
 await page.waitForFunction(()=>window.tags?.some(x=>x[1]==='hit'));
 const trigger=page.getByRole('button',{name:'Заказать звонок'});
 await trigger.click();

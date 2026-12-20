@@ -46,3 +46,10 @@ html:has(.callback-dialog[open]) { overflow: hidden; }
 .story .article-telegram { margin-block: clamp(28px, 5vw, 56px); }
 .story .article-telegram .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; text-align: center; white-space: normal; max-width: 100%; }
 @media (max-width: 600px) { .story .article-telegram .button { width: 100%; } }
+
+/* The native summary owns the complete FAQ row, including its vertical padding. */
+details.service-faq-item { padding-block: 0; }
+details.service-faq-item > summary { display: list-item; box-sizing: border-box; width: 100%; padding-block: 20px; }
+details.service-faq-item > summary:focus-visible { outline-offset: -2px; }
+details.service-faq-item[open] { padding-block-end: 20px; }
+details.service-faq-item[open] > p { margin-block-start: 0; }
