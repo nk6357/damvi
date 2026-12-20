@@ -180,7 +180,7 @@
     status.textContent='Ищем статьи…';
     catalog.setAttribute('aria-busy','true');
     try {
-      const index=await loadIndex('search-index.js','DamviBlogIndex');
+      const index=await loadIndex('search-index.js?v=price-20261220','DamviBlogIndex');
       if(turn!==run) return;
       let matched=matches(index,query);
       if(!matched.strong){

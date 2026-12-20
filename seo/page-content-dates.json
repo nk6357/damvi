@@ -9,87 +9,87 @@
   },
   "/services/other": {
     "date": "2026-12-20",
-    "hash": "f7f0d2a9fc384b7d570b0ea5c2853fe4d9b6e7a8077ce706d3b526a0dc28552b"
+    "hash": "c51baf9ae41424d327326c8c55dc9003abbf7176a8e6582ff6b5fc4247ea8416"
   },
   "/services/websites": {
     "date": "2026-12-20",
-    "hash": "95e9c81b3e3fb57d180f543e333a4890623f44134d8141f78568829682be41af"
+    "hash": "09d33beb61eafca08a328746c1097cdf35fabde5f7ceb318acb7ac1745de540d"
   },
   "/services/chatbots": {
     "date": "2026-12-20",
-    "hash": "523b14ad0b4bd8d08095e8d0caa016559d4d6384b6f509890c05fa3c18bee941"
+    "hash": "438e60ce37bce836526ecf2a38d48ec735efa08d525a6eb77bce9d856fc029f2"
   },
   "/services/ai-automation": {
     "date": "2026-12-20",
-    "hash": "c5b69376153f5ed5f29db8b1ff8eb6466b0a8c9dd98a05af4d612ab02af1e5a9"
+    "hash": "91405be421f3e29cc137566dcdb29b0cda268eea0e38f6db5128fbb03f655144"
   },
   "/services/geo": {
     "date": "2026-12-20",
-    "hash": "dd88541bda8bd2385c21629bb367d9d6028dd11679a9c6d2dd464c8cd943b1e8"
+    "hash": "fb55abec5ad2a3897f6b9d1f624bc600e4943eaad1f1c938bab16f765d7b18c0"
   },
   "/services/seo": {
     "date": "2026-12-20",
-    "hash": "6d205b1a16df3bc9c8e94bba0da7eba6900db45322d91ef8af3682d1b2822a4d"
+    "hash": "72ee6c3e0e86a3fcfbd7e6f8132f365d883355af18d4f4f4e3c4309b4c4ba98b"
   },
   "/services/seo-blog": {
     "date": "2026-12-20",
-    "hash": "97127e15b8954afa7928c3ee09ef9a7e4b58ea58fb70188a1c09befd932d29d4"
+    "hash": "74785c4c7f795dab74133bf6dc472258575062fe2243ace7eba23c748d41b784"
   },
   "/services/web-apps": {
     "date": "2026-12-20",
-    "hash": "9be2bee0f5487c133aa0a8113a6e99451bf720d21091c6d75315eb6cc1d44499"
+    "hash": "7033a3314ebf585f262eecc9acf6524cc19f6f7e26ea26628e382ceffdc7c104"
   },
   "/services/mvp-prototypes": {
     "date": "2026-12-20",
-    "hash": "2be9bab78b45832a43aff2e16148a2f1f324a9dd785963fc916889ae0e048123"
+    "hash": "0035584a58db8b628d4533b9a13c465abb462a4a2c5926368982a8aefc64541a"
   },
   "/services/mobile-apps": {
     "date": "2026-12-20",
-    "hash": "3d2a8cfd4f3b71594e24d1f4b6bb65891c6c95da6655e8aec588df77957da88a"
+    "hash": "6f8407fbc2ed4283716a493cded9162c80cab9e6923bae08040e383918949286"
   },
   "/services/desktop-apps": {
     "date": "2026-12-20",
-    "hash": "912421d38fcc9b34cc1053c9ed205e8f41ad7025b3a58812d2f9153bc7af7300"
+    "hash": "d3edd3e61500d82fa1d07581a75d02e16cb462e78f129f9d947dbf01f10bcba2"
   },
   "/services/mini-apps": {
     "date": "2026-12-20",
-    "hash": "a4d45a25975884e1c6371c03e87b46332070e87baa1346768fcf5ed8eac3cb13"
+    "hash": "3302b97f1b9bd3f3b57ded59ebc8dbbd37ef6c5d30027374bf205c0b84e0bd14"
   },
   "/services/custom-crm": {
     "date": "2026-12-20",
-    "hash": "b24ad5c999dc40378017bab454251d526754db1b9ef5b0122810d47ba6a2d374"
+    "hash": "b2fbeac8c06b9ebe1beacf64b73f00cb11864a65accd29bb2949e0fd6396a1d5"
   },
   "/services/integrations": {
     "date": "2026-12-20",
-    "hash": "14e48e1fff922e2d67441e085b981c01c2c5a54e3bddc61192cf81fffde3a5a4"
+    "hash": "893631a137186d541dab653ac89b1da39352c5059e8b5c56ce9a2b00c09ed075"
   },
   "/services/data-parsers": {
     "date": "2026-12-20",
-    "hash": "897392f6ba274b5af8be4c9e7981c2f8c05421ff5b57114cea1db424419e9e4a"
+    "hash": "bb6699aa7cb4056fd70c8e0812d3605e55f447a9afc7499017e649024fba9241"
   },
   "/services/web-analytics": {
     "date": "2026-12-20",
-    "hash": "c8e8ab21c0885f88a17277c7e233418f3f6472edfd281d1fccfb884f73a4e6ca"
+    "hash": "d71534f4a62091a1d6e4e1098a710d2a25d5c2bb078b3dda44a3b92b76775943"
   },
   "/services/conversion-optimization": {
     "date": "2026-12-20",
-    "hash": "3f2f4f6b6ba3db358b29b3daa33e416f4db84c67ba35e045a3448370dd0cdc2f"
+    "hash": "94da088ca887e594cac385a69387e842d9de847b1c1ff539f8013066b96f3626"
   },
   "/services/web-design": {
     "date": "2026-12-20",
-    "hash": "8614359d226e88798e8f1fa8c76ac920853afc6543c1d3c92636289a54885cc0"
+    "hash": "842ece41560b2e767b395bf9afd107c1a47be44b1e12b9977ee4773a128f60c7"
   },
   "/goals/more-clients": {
     "date": "2026-12-20",
-    "hash": "181a089f813284a921b70b449f2ff211e517b832a6878c7e9fc8ca1e027b0dbb"
+    "hash": "6846e16df6d79cbe6799ae6a66a3905de7148cfcdbeba9f5c2d261bf88dc8b3c"
   },
   "/goals/less-manual-work": {
     "date": "2026-12-20",
-    "hash": "b470e72b1c39155f2cd89de61ca337b0efb782c1a02b192d46d80d3da7903f9a"
+    "hash": "0b9e2997b9bd4c721236d8dec6c4e8ca4fc8a83230a8e9ccdd7cfb037e69143a"
   },
   "/goals/launch-product": {
     "date": "2026-12-20",
-    "hash": "9b79856f1e5fd0c45e2a623a92711dd417403f36025186e707f06287f54206a0"
+    "hash": "f7ec3f6d82282fe71537b9295afd020925ef7eda3e519ab8f322658e010c0a25"
   },
   "/privacy": {
     "date": "2026-12-20",
