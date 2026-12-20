@@ -53,7 +53,7 @@ function validateCallback(array $data): array {
         'website' => $data['website'] ?? '',
         'consent' => $data['consent'] ?? false,
     ]);
-    if (array_diff(array_keys($data), ['type', 'service', 'name', 'phone', 'website', 'consent'])) {
+    if (array_diff(array_keys($data), ['type', 'service', 'source', 'page', 'name', 'phone', 'website', 'consent'])) {
         $errors['problem'] = 'Запрос содержит недопустимые поля.';
     }
     $name = $data['name'] ?? '';
@@ -62,11 +62,23 @@ function validateCallback(array $data): array {
     if (mb_strlen($name, 'UTF-8') > 15 || !preg_match("~^[\\p{L}\\p{M}][\\p{L}\\p{M} .’'-]*$~uD", $name)) {
         $errors['name'] = 'Укажите имя (до 15 символов).';
     }
+    $source = $data['source'] ?? 'service'; // Existing cached service forms remain supported.
+    $page = $data['page'] ?? '';
     $service = $data['service'] ?? '';
-    if (!is_string($service) || strlen($service) > 80 || !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $service)) {
-        $errors['problem'] = 'Не удалось определить услугу.';
+    $route = '~^(?:/|/(?:projects|privacy|consent|legal|analytics-consent)|/(?:services|goals)/[a-z0-9-]+|/blog/(?:[a-z0-9-]+/|page/[0-9]+/)?)$~D';
+    if (!is_string($page) || strlen($page) > 160 || ($page !== '' && !preg_match($route, $page))) $page = '';
+    if (!is_string($source) || !in_array($source, ['service','article','footer'], true)) {
+        $errors['problem'] = 'Не удалось определить источник заявки.';
+    } elseif ($source === 'service') {
+        if (!is_string($service) || strlen($service) > 80 || !preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/D', $service)) {
+            $errors['problem'] = 'Не удалось определить услугу.';
+        } else {
+            $page = '/services/' . $service;
+        }
+    } elseif ($source === 'article' && !preg_match('~^/blog/[a-z0-9-]+/$~D', $page)) {
+        $errors['problem'] = 'Не удалось определить статью.';
     }
-    return [['type' => 'callback', 'name' => $name, 'service' => $service, 'phone' => $fields['phone']], $errors];
+    return [['type' => 'callback', 'name' => $name, 'source' => $source, 'page' => $page, 'phone' => $fields['phone']], $errors];
 }
 
 // Two-successful-send burst; the second acceptance starts a 600-second cooldown.
@@ -156,11 +168,19 @@ function compose(array $fields, int $now): array {
     $subject = 'Заявка с сайта 🔥';
     if (($fields['type'] ?? null) === 'callback') {
         $subject = 'Обратный звонок с сайта';
-        $plain = "Обратный звонок с сайта\n\nИмя: {$fields['name']}\nТелефон: {$phone}\nУслуга: https://damvi.ru/services/{$fields['service']}\n\nСогласие на обработку персональных данных: подтверждено отдельным флажком.\nВерсия согласия: 2026-12-20.1\nПолучено (UTC): {$received}\n";
+        $sourceLabel = match ($fields['source']) {
+            'article' => 'Кнопка под статьёй',
+            'footer' => 'Футер',
+            default => 'Страница услуги',
+        };
+        $sourceLink = $fields['page'] === '' ? '' : 'https://damvi.ru' . $fields['page'];
+        $sourcePlain = $sourceLabel . ($sourceLink === '' ? '' : " — {$sourceLink}");
+        $sourceHtml = $escape($sourceLabel) . ($sourceLink === '' ? '' : ' — <a href="' . $escape($sourceLink) . '">' . $escape($sourceLink) . '</a>');
+        $plain = "Обратный звонок с сайта\n\nИмя: {$fields['name']}\nТелефон: {$phone}\nИсточник: {$sourcePlain}\n\nСогласие на обработку персональных данных: подтверждено отдельным флажком.\nВерсия согласия: 2026-12-20.1\nПолучено (UTC): {$received}\n";
         $html = '<!doctype html><html lang="ru"><meta charset="utf-8"><h1>Обратный звонок с сайта</h1>'
             . '<p>Имя: ' . $escape($fields['name']) . '</p>'
             . '<p>Телефон: <a href="tel:' . $escape($phone) . '">' . $escape($fields['phone']) . '</a></p>'
-            . '<p>Услуга: <a href="https://damvi.ru/services/' . $escape($fields['service']) . '">' . $escape($fields['service']) . '</a></p>'
+            . '<p>Источник: ' . $sourceHtml . '</p>'
             . '<p>Согласие на обработку персональных данных подтверждено отдельным флажком.<br>Версия согласия: 2026-12-20.1<br>Получено (UTC): ' . $received . '</p></html>';
     } else {
         $plain = "Заявка с сайта 🔥\n\nОпишите, что мешает бизнесу зарабатывать:\n{$fields['problem']}\n\nКуда вам ответить?\n{$fields['contact']}\n\nНомер для связи:\n{$phone}\n\nСогласие на обработку персональных данных: подтверждено отдельным флажком.\nВерсия согласия: 2026-12-20.1\nПолучено (UTC): {$received}\n";

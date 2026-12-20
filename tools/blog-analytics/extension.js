@@ -58,6 +58,7 @@ const actions = new Set([
   'blog',
   'footer_form',
   'callback_open',
+  'callback_footer',
   'article_telegram',
 ]);
 function blogClick(target) {
@@ -69,8 +70,8 @@ function blogClick(target) {
       sendGoal('blog_action_click', { place, kind: 'menu' });
       return;
     }
-    if (place === 'service' && target.matches('button[data-request-callback]')) {
-      sendGoal('blog_action_click', { place, kind: 'callback_open' });
+    if (target.matches('button[data-request-callback]')) {
+      sendGoal('blog_action_click', { place: place || (blogPath(path) ? 'catalog' : ''), kind: target.dataset.requestCallback === 'footer' ? 'callback_footer' : 'callback_open' });
       return;
     }
     if (!target.matches('a[href]')) return;

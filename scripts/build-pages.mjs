@@ -20,7 +20,7 @@ async function publishBlog(dir) {
     } else if (entry.isFile() && entry.name === 'index.html') {
       const html = await readFile(file, 'utf8');
       if (!html.includes('<meta name="robots" content="noindex, nofollow">')) throw Error(file);
-      await writeFile(target, html.replace(/href="https:\/\/damvi\.ru(\/[^"#?]*)/g,
+      await writeFile(target, html.replace('</head>',`<meta name="damvi-pages-base" content="${base}"><script type="module" src="${base}/blog-callback-preview.js"></script></head>`).replace(/href="https:\/\/damvi\.ru(\/[^"#?]*)/g,
         (match, path) => routes.includes(path) ? 'href="' + base + path : match));
     } else if (entry.isFile() && dir.startsWith('blog/media') &&
                /\.(css|js|svg|woff2|txt)$/.test(entry.name)) {
@@ -31,3 +31,5 @@ async function publishBlog(dir) {
   }
 }
 await publishBlog('blog');
+
+await writeFile('dist/pages/blog-callback-preview.js', `import { configureCallback } from './contact-form.js';\nimport { setupBlogReturn } from './blog-return.js';\nconfigureCallback({preview:true,consentHref:${JSON.stringify(base+'/consent')}});\nsetupBlogReturn(${JSON.stringify(base+'/blog')});\n`);

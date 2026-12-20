@@ -745,3 +745,27 @@ details.service-faq-item[open] > p { margin-block-start: 0; }
   .site-footer .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .site-footer .footer-contact .footer-legal { padding-block-start: 16px; border-top: 1px solid rgba(255,255,255,.13); }
 }
+
+.site-footer .footer-callback {
+  display: block; min-height: 36px; margin: 0 auto; padding: 6px 0;
+  background: none; border: 0; color: inherit; font: inherit; cursor: pointer;
+  text-decoration: underline; text-underline-offset: .22em; text-align: center;
+}
+.site-footer .footer-callback:hover { color: #fff; }
+.site-footer .footer-callback:focus-visible { outline: 2px solid var(--red, #e63946); outline-offset: 4px; border-radius: 6px; }
+.story .article-telegram { display: grid; grid-auto-rows: 1fr; width: fit-content; max-width: 100%; gap: 12px; }
+.story .article-telegram .button { box-sizing: border-box; width: 100%; height: auto; min-height: 54px; padding-block: 12px; }
+@media (max-width: 600px) {
+  .story .article-telegram { width: 100%; }
+  .story .article-telegram .button { min-height: 60px; padding-inline: 16px; }
+}
+/* The blog uses the same modal card and focus treatment as the main site. */
+.callback-dialog .callback-form {
+  margin: 0; padding: 22px; background: #fafafa;
+  border: 1px solid rgba(20,20,20,.11); box-shadow: 0 12px 36px rgba(20,20,20,.07);
+}
+.callback-dialog .callback-form::before, .callback-dialog .callback-form::after { display: block; }
+.callback-form:has(#callback-name:focus)::before,
+.callback-form:has(#callback-phone:focus)::after { opacity: 1; }
+.callback-form:has(#callback-phone:focus) { --contact-glow-center: 67%; }
+@media (max-width: 700px) { .callback-dialog .callback-form { padding: 15px; } }

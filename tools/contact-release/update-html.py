@@ -2,7 +2,7 @@
 import html, re, sys
 from pathlib import Path
 from urllib.parse import quote
-CONTACTS = '<a href="tel:+79526607161">+7 (952) 660 71 61</a><a href="https://t.me/nk6357" target="_blank" rel="noreferrer">Telegram</a><a href="mailto:office@damvi.ru">office@damvi.ru</a>'
+CONTACTS = '<button type="button" class="footer-callback" data-request-callback="footer" aria-haspopup="dialog">Заказать звонок</button><a href="https://t.me/nk6357" target="_blank" rel="noreferrer">Telegram</a><a href="mailto:office@damvi.ru">office@damvi.ru</a>'
 def replace_address(page):
     updated, count = re.subn(r'(<address id="contacts"><p class="footer-label">Контакты</p>).*?(</address>)',
                              lambda m: m[1]+CONTACTS+m[2], page, count=1, flags=re.S)

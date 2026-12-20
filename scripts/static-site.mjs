@@ -47,7 +47,7 @@ export async function buildStaticSite({output, base = '', preview = false, layou
   await rm(target, {recursive:true, force:true});
   await mkdir(output, {recursive:true});
   // Explicit allowlist: never include private settings or internal legal drafts.
-  const moduleFiles = ['app.js','seo.js','search-content.js','service-search-content.js','other-services.js','legal-documents.js'];
+  const moduleFiles = ['app.js','contact-form.js','blog-return.js','seo.js','search-content.js','service-search-content.js','other-services.js','legal-documents.js'];
   const moduleSources = await Promise.all(moduleFiles.map(async file => {
     const source = join('public', file);
     const entry = await lstat(source);

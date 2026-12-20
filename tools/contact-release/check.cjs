@@ -36,11 +36,31 @@ assert.equal(url.origin,'https://t.me');
 assert.equal(url.pathname,'/nk6357');
 assert.match(url.searchParams.get('text'),/ресторан теряет заявки на банкеты/);
 const footer=page.locator('footer address');
-await footer.locator('a[href="tel:+79526607161"]').waitFor();
+await footer.locator('button[data-request-callback="footer"]').waitFor();
 assert.equal(await footer.locator('a[href="mailto:office@damvi.ru"]').count(),1);
 assert.equal(await footer.locator('a[href="https://t.me/nk6357"]').count(),1);
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
 assert.equal(await page.evaluate(()=>window.tags),undefined);
+const tgButton=await page.locator('[data-blog-telegram]').boundingBox();
+const callbackButton=await page.locator('[data-request-callback="article"]').boundingBox();
+assert.equal(tgButton.width,callbackButton.width);
+assert.equal(tgButton.height,callbackButton.height);
+await page.locator('[data-request-callback="article"]').click();
+const firstDialog=page.getByRole('dialog',{name:'Заказать звонок'});
+assert.equal(await firstDialog.locator('input[name=source], input[name=page]').count(),0);
+for(const source of ['article','footer']) {
+  if(source==='footer') await page.locator('footer [data-request-callback="footer"]').click();
+  await firstDialog.getByLabel('Имя',{exact:true}).fill('Тест');
+  await firstDialog.getByLabel('Номер телефона',{exact:true}).focus();
+  await firstDialog.getByLabel('Номер телефона',{exact:true}).fill('89990000000');
+  await firstDialog.getByRole('checkbox').check();
+  await firstDialog.getByRole('button',{name:'Заказать звонок'}).click();
+  await firstDialog.getByText('Проверка отклонения').waitFor();
+  assert.equal(posted.at(-1).source,source);
+  assert.equal(posted.at(-1).page,sample);
+  await page.keyboard.press('Escape');
+}
+posted.length=0;
 await page.locator('[data-analytics-accept]').click();
 await page.waitForFunction(()=>window.tags?.some(x=>x[1]==='hit'));
 await page.locator('[data-blog-telegram]').focus();
@@ -69,7 +89,15 @@ if(width===1440 || width===390) {
   await page.locator('#blog-query').fill('доставка');
   await page.locator('#blog-query').press('Enter');
   await page.waitForFunction(()=>location.hash.includes('q=')&&!document.querySelector('#blog-catalog').hasAttribute('aria-busy'));
+  const resultCard=page.locator('.card.project-card').first();
+  await resultCard.scrollIntoViewIfNeeded();
+  const searchUrl=page.url();
+  const beforeY=await page.evaluate(()=>scrollY);
   await blankCard();
+  await page.locator('.service-back .button-back').click();
+  await page.waitForURL(searchUrl);
+  await page.waitForFunction(y=>Math.abs(window.scrollY-y)<=1,beforeY);
+  assert.match(page.url(),/#q=/);
   await page.evaluate(()=>sessionStorage.removeItem('damvi-blog-entry-v1'));
   await page.goto('https://damvi.ru'+sample);
   await page.waitForFunction(()=>window.tags?.some(x=>x[1]==='hit'));
@@ -86,7 +114,7 @@ for(const q of await page.locator('details.service-faq-item > summary').all()) {
 }
 
 await page.waitForFunction(()=>window.tags?.some(x=>x[1]==='hit'));
-const trigger=page.getByRole('button',{name:'Заказать звонок'});
+const trigger=page.locator('button[data-request-callback="geo"]');
 await trigger.click();
 const dialog=page.getByRole('dialog',{name:'Заказать звонок'});
 await dialog.waitFor();

@@ -15,7 +15,7 @@ export function robotsText(preview = false) {
 const link = (path, label) => `- [${label}](${SITE_ORIGIN}${path})`;
 export function llmDocuments(model) {
   const intro = `# Damvi — агентство цифровых решений для бизнеса\n\n> ${agencyProfile.summary}\n\n${agencyProfile.status}\n`;
-  const contacts = `\n## Контакты\n\n- Email: ${agencyProfile.email}\n- Telegram: ${agencyProfile.telegram}\n- Телефон: ${agencyProfile.phone}\n- Обсудить задачу: ${SITE_ORIGIN}/#contact-form\n`;
+  const contacts = `\n## Контакты\n\n- Email: ${agencyProfile.email}\n- Telegram: ${agencyProfile.telegram}\n- Обсудить задачу: ${SITE_ORIGIN}/#contact-form\n`;
   const legal = `\n## Правовая информация\n\n${link('/legal', 'Исполнитель и порядок заказа услуг')}\n${link('/privacy', 'Политика обработки персональных данных')}\n${link('/consent', 'Отдельное согласие для формы заявки')}\n`;
   const short = intro + '\n## Основные разделы\n\n' + [link('/', 'Главная — задачи бизнеса и обращение в Damvi'), link('/projects', 'Работы — Insol и «Кинкали»'), link('/services/other', 'Другие направления — каталог дополнительных решений'), ...Object.entries(model.goals).map(([slug, item]) => link('/goals/' + slug, item.title))].join('\n')
     + '\n\n## Услуги\n\n' + model.services.map(item => link('/services/' + item.slug, `${item.name} — ${item.price}`)).join('\n') + contacts + legal;

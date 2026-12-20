@@ -7,10 +7,9 @@ def edit(a,b):
  assert s.count(a)==1,a
  s=s.replace(a,b,1)
 edit("contacts: { email: '', telegram:", "contacts: { email: 'office@damvi.ru', telegram:")
-edit("phone: '' },", "phone: '+7 (952) 660 71 61' },")
 start=s.index('  const contacts = ['); end=s.index('\n  return',start)
 s=s[:start]+'''  const contacts = [
-    `<a href="tel:+79526607161">${escape(config.contacts.phone)}</a>`,
+    `<button type="button" class="footer-callback" data-request-callback="footer" aria-haspopup="dialog">Заказать звонок</button>`,
     `<a href="${escape(config.contacts.telegram.url)}" target="_blank" rel="noreferrer">Telegram</a>`,
     `<a href="mailto:${escape(config.contacts.email)}">${escape(config.contacts.email)}</a>`
   ].join('');'''+s[end:]

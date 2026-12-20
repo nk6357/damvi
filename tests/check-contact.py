@@ -110,6 +110,23 @@ with tempfile.TemporaryDirectory(prefix='damvi-mail-test-') as directory:
         assert request(callback)[0] == 429 and len(messages()) == 2, 'Callback must share the main form quota'
         reset()
 
+        for origin, page, label in [
+            ('article', '/blog/pochemu-teryayutsya-zayavki-na-bankety/', 'Кнопка под статьёй'),
+            ('footer', '/blog/pochemu-teryayutsya-zayavki-na-bankety/', 'Футер'),
+            ('footer', '/projects', 'Футер'),
+        ]:
+            reset()
+            data = {key: value for key, value in callback.items() if key != 'service'}
+            assert request({**data, 'source': origin, 'page': page})[0] == 200
+            m = BytesParser(policy=email.policy.default).parsebytes(messages()[0]['message'].encode())
+            assert ('Источник: ' + label + ' — https://damvi.ru' + page) in m.get_body(preferencelist=('plain',)).get_content()
+            assert ('https://damvi.ru' + page) in m.get_body(preferencelist=('html',)).get_content()
+        reset()
+        assert request({**data, 'source': 'article', 'page': '/projects'})[0] == 422
+        assert request({**data, 'source': 'article', 'page': 'https://example.test/other/'})[0] == 422
+        assert not messages()
+        reset()
+
         # Two immediate valid requests; the next one must not reach the MTA.
         assert request()[0] == 200
         assert request({**PAYLOAD, 'contact': 'client@example.test'})[0] == 200
